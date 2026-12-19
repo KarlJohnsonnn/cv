@@ -213,7 +213,7 @@
             a { transition: none; }
         }
 
-        @page { size: A4; margin: 1.6cm 1.8cm; }
+        @page { size: A4; margin: 1.3cm 1.6cm; }
 
         @media print {
             :root {
@@ -224,15 +224,16 @@
                 --line: #ccc;
                 --accent: #000;
             }
-            html { font-size: 10pt; }
+            html { font-size: 9.5pt; }
+            body { line-height: 1.4; }
             .page { max-width: none; padding: 0; }
             .print { display: none; }
             a { text-decoration: none; }
             .contact a[href*="linkedin"]::after { content: ": linkedin.com/in/willi-schimmel-a21267163"; }
-            section { margin-top: 1.6rem; padding-top: 0.8rem; }
-            h2 { margin-bottom: 0.9rem; break-after: avoid; }
-            .rows { gap: 0.9rem; }
-            .rows--tight { gap: 0.45rem; }
+            section { margin-top: 1rem; padding-top: 0.5rem; }
+            h2 { margin-bottom: 0.5rem; break-after: avoid; }
+            .rows { gap: 0.45rem; }
+            .rows--tight { gap: 0.25rem; }
             .row { break-inside: avoid; }
         }
     </style>
