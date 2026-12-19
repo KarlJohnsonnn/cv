@@ -1,33 +1,19 @@
-# Dr. Willi Schimmel - Profile Overview
+# Willi Schimmel, CV
 
-## About
+My CV as a single web page: https://karljohnsonnn.github.io/jobfair
 
-This repository contains my professional profile and a short CV, showcasing my expertise in High-Performance Computing, Scientific Computing, and Machine Learning.
+I am a postdoc at TROPOS in Leipzig and write numerical solvers and machine-learning models for clouds and atmospheric chemistry.
 
-**Live Site:** [https://karljohnsonnn.github.io/jobfair](https://karljohnsonnn.github.io/jobfair)
+## Files
 
-## Key Areas
-
-- **High-Performance Computing (HPC)** - GPU acceleration, parallel computing
-- **Scientific Computing** - Atmospheric modeling, sparse linear solver
-- **Machine Learning & AI** - PyTorch, TensorFlow, model deployment
-- **Programming** - Fortran, Python, CUDA, OpenACC
-- **Systems** - UNIX/Linux, MacOS, Git, NeoVIM workflow optimization
-
-## Education
-
-- **Dr. rer. nat.** in Atmospheric Science - Universität Leipzig (2022)
-- **M.Sc.** in Applied Mathematics - HTWK Leipzig (2017)
-- **Apprenticeship** Precision Machinist - Sitec Industrietechnologie GmbH (2010)
+- `index.html` is the page. It has no build step and loads nothing from other servers. "Save as PDF" on the page opens the print dialog; the print layout is A4.
+- `qr_code_sheet.html` prints nine cards with a QR code that points to the page. The QR image comes from api.qrserver.com, so that file needs a network connection.
 
 ## Contact
 
-- **Email:** willischimmel@gmx.de
-- **GitHub:** [@KarlJohnsonnn](https://github.com/KarlJohnsonnn)
-- **LinkedIn:** [Willi Schimmel](https://www.linkedin.com/in/willi-schimmel-a21267163/)
+- willischimmel@gmx.de
+- [GitHub](https://github.com/KarlJohnsonnn)
+- [LinkedIn](https://www.linkedin.com/in/willi-schimmel-a21267163/)
+- [ORCID](https://orcid.org/0000-0001-8428-6445)
 
-## Copyright & License
-
-© 2026 Dr. Willi Schimmel. All rights reserved.
-
----
+© 2026 Willi Schimmel. All rights reserved.

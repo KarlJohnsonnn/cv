@@ -3,760 +3,463 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Scientific CV for Dr. Willi Schimmel — atmospheric modeling, machine learning, remote sensing, numerical methods, and HPC.">
-    <title>Dr. Willi Schimmel | Scientist Resume</title>
+    <meta name="description" content="CV of Dr. Willi Schimmel, scientific programmer in atmospheric modelling at TROPOS Leipzig: numerical solvers, cloud microphysics and machine learning for remote sensing.">
+    <meta name="color-scheme" content="light dark">
+    <title>Willi Schimmel, CV</title>
     <style>
-        @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
-
+        /* Layout: one column, 44rem wide. Every row is the same two-cell grid:
+           a narrow cell for the date or label, a wide cell for the content.
+           One accent colour, used for links only. No boxes, no shadows. */
         :root {
-            color-scheme: light;
-            --bg: #edf3f8;
-            --paper: #ffffff;
-            --paper-soft: #f7fafc;
-            --line: rgba(33, 57, 92, 0.12);
-            --line-strong: rgba(33, 57, 92, 0.22);
-            --text: #1d2a3a;
-            --muted: #4a5c72;
-            --accent: #4267ac;
-            --accent-light: rgba(66, 103, 172, 0.07);
-            --shadow: 0 18px 40px rgba(48, 72, 109, 0.08);
-            --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-            --sans: "IBM Plex Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --bg: #ffffff;
+            --text: #16202b;
+            --muted: #5b6775;
+            --line: #e3e7ec;
+            --accent: #2c5aa0;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --col: 7.5rem;
+            --gap: 1.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #12161b;
+                --text: #e6e9ed;
+                --muted: #98a2ae;
+                --line: #2a313a;
+                --accent: #8fb4ea;
+            }
         }
 
         * { box-sizing: border-box; }
-        html { font-size: 16px; scroll-behavior: smooth; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
 
         body {
             margin: 0;
-            font-family: var(--sans);
-            line-height: 1.6;
+            background: var(--bg);
             color: var(--text);
-            background:
-                linear-gradient(rgba(66, 103, 172, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(66, 103, 172, 0.04) 1px, transparent 1px),
-                var(--bg);
-            background-size: 2rem 2rem, 2rem 2rem, auto;
-            min-height: 100vh;
+            font-family: var(--sans);
+            line-height: 1.55;
+            font-variant-numeric: tabular-nums;
         }
 
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        .page {
+            max-width: 44rem;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 5rem;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+            text-underline-offset: 0.2em;
+            transition: text-decoration-color 0.15s;
+        }
+
+        a:hover,
+        a:focus-visible { text-decoration-color: currentColor; }
+
         a:focus-visible,
         button:focus-visible {
             outline: 2px solid var(--accent);
-            outline-offset: 2px;
+            outline-offset: 3px;
+            border-radius: 2px;
         }
 
-        .skip-link {
-            position: absolute;
-            left: 0.75rem;
-            top: -3rem;
-            z-index: 30;
-            padding: 0.4rem 0.7rem;
-            background: var(--paper);
-            border: 1px solid var(--line-strong);
-            font-size: 0.85rem;
-        }
+        h1, h2, h3, p, ul { margin: 0; }
+        ul { padding: 0; list-style: none; }
 
-        .skip-link:focus { top: 0.75rem; }
-
-        .shell {
-            width: min(68rem, calc(100% - 2rem));
-            margin: 2rem auto 3rem;
-        }
-
-        .resume {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            box-shadow: var(--shadow);
-        }
-
-        .hero {
-            padding: 1.6rem 2.8rem 1.7rem;
-            border-bottom: 1px solid var(--line-strong);
-        }
-
-        .page-nav {
+        /* Header */
+        .top {
             display: flex;
+            justify-content: space-between;
             flex-wrap: wrap;
-            align-items: center;
-            gap: 0.35rem 0.9rem;
-            margin: 0 0 1.15rem;
-            font-family: var(--mono);
-            font-size: 0.76rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
+            align-items: baseline;
+            gap: 0.35rem 1rem;
         }
 
-        .page-nav a,
-        .page-nav button {
-            color: var(--muted);
-            background: none;
-            border: 0;
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 650;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .print {
+            flex: none;
             padding: 0;
+            border: 0;
+            background: none;
+            color: var(--muted);
             font: inherit;
+            font-size: 0.875rem;
             cursor: pointer;
         }
 
-        .page-nav a:hover,
-        .page-nav button:hover { color: var(--accent); }
-
-        .page-nav .pdf-btn { color: var(--accent); }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(2.1rem, 5vw, 3rem);
-            line-height: 1;
-            letter-spacing: -0.05em;
-        }
+        .print:hover { color: var(--accent); }
 
         .role {
-            margin: 0.7rem 0 0.45rem;
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.88rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-        }
-
-        .hero-summary {
-            max-width: 46rem;
-            margin: 0 0 0.45rem;
-            color: var(--text);
-            font-size: 1.05rem;
-        }
-
-        .path-line {
-            margin: 0 0 1rem;
+            margin-top: 0.5rem;
             color: var(--muted);
-            font-size: 0.9rem;
+            font-size: 1.0625rem;
         }
 
-        .contact-bar {
+        .summary {
+            margin-top: 1.5rem;
+            font-size: 1.0625rem;
+            text-wrap: pretty;
+        }
+
+        .contact {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            font-size: 0.86rem;
+            gap: 0.25rem 1.25rem;
+            margin-top: 1.5rem;
+            font-size: 0.9375rem;
         }
 
-        .contact-bar li {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.3rem 0.7rem;
-            border: 1px solid var(--line-strong);
-            background: var(--paper-soft);
+        .contact li:last-child { color: var(--muted); }
+
+        /* Sections */
+        section {
+            margin-top: 3.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--line);
         }
 
-        .contact-bar .label {
+        h2 {
+            margin-bottom: 1.5rem;
             color: var(--muted);
-            font-family: var(--mono);
-            font-size: 0.7rem;
+            font-size: 0.8125rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        .contact-bar a,
-        .contact-bar span:not(.label) { font-weight: 500; }
-
-        .proof-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.55rem;
-            margin: 1.05rem 0 0;
-        }
-
-        .proof-item {
-            padding: 0.65rem 0.75rem;
-            background: var(--paper-soft);
-            border: 1px solid var(--line-strong);
-        }
-
-        .proof-item strong {
-            display: block;
-            color: var(--text);
-            font-size: 0.88rem;
-        }
-
-        .proof-item span {
-            display: block;
-            color: var(--muted);
-            font-family: var(--mono);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
-        .band {
-            padding: 1.7rem 2.8rem;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .band:last-child { border-bottom: none; }
-
-        .band-header {
-            display: flex;
-            align-items: baseline;
-            gap: 0.75rem;
-            margin-bottom: 1.1rem;
-        }
-
-        .band-number {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--accent);
-        }
-
-        .band-header h2 {
-            margin: 0;
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.92rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-        }
-
-        .columns {
-            display: grid;
-            grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.85fr);
-            gap: 2.5rem;
-        }
-
-        .timeline { display: grid; gap: 0.85rem; }
-
-        .timeline-item {
-            position: relative;
-            padding: 0.85rem 1rem 0.85rem 1.3rem;
-            border-left: 2px solid rgba(66, 103, 172, 0.22);
-            background: var(--paper-soft);
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            left: -0.38rem;
-            top: 0.95rem;
-            width: 0.68rem;
-            height: 0.68rem;
-            border-radius: 50%;
-            background: var(--paper);
-            border: 2.5px solid var(--accent);
-        }
-
-        .timeline-item--now {
-            background: var(--accent-light);
-            border-left-width: 3px;
-            border-left-color: var(--accent);
-        }
-
-        .timeline-item--early { color: var(--muted); }
-
-        .meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-            margin-bottom: 0.15rem;
-        }
-
-        .meta-row h3 {
-            margin: 0;
-            font-size: 1rem;
-            color: var(--text);
-            letter-spacing: -0.01em;
-        }
-
-        .period {
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-            white-space: nowrap;
-            padding: 0.14rem 0.45rem;
-            border: 1px solid rgba(66, 103, 172, 0.18);
-            background: rgba(66, 103, 172, 0.08);
-            border-radius: 999px;
-        }
-
-        .subline {
-            margin: 0 0 0.48rem;
-            color: var(--muted);
-            font-size: 0.88rem;
-            font-family: var(--mono);
-        }
-
-        .bullets {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .bullets li {
-            position: relative;
-            padding-left: 0.9rem;
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        .bullets li + li { margin-top: 0.35rem; }
-
-        .bullets li::before {
-            content: "–";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .sidebar {
+        .rows {
             display: grid;
             gap: 1.5rem;
-            align-content: start;
         }
 
-        .sidebar-section h3 {
-            margin: 0 0 0.65rem;
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
+        .rows--tight { gap: 0.75rem; }
 
-        .edu-list,
-        .lang-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
+        .row {
             display: grid;
-            gap: 0.55rem;
+            grid-template-columns: var(--col) minmax(0, 1fr);
+            column-gap: var(--gap);
         }
 
-        .edu-list li {
-            display: grid;
-            grid-template-columns: 3.6rem minmax(0, 1fr);
-            column-gap: 0.55rem;
-            align-items: start;
-            font-size: 0.9rem;
+        .when {
             color: var(--muted);
+            font-size: 0.9375rem;
+            white-space: nowrap;
         }
 
-        .edu-list li strong {
-            display: block;
-            color: var(--text);
-            font-family: var(--mono);
-            font-size: 0.8rem;
+        h3 {
+            font-size: 1rem;
             font-weight: 600;
+            text-wrap: balance;
         }
 
-        .edu-note {
-            display: block;
-            margin-top: 0.15rem;
-            font-size: 0.82rem;
-        }
+        h3 a { font-weight: 600; }
 
-        .lang-list li { color: var(--muted); font-size: 0.9rem; }
-        .lang-list strong { color: var(--text); }
-
-        .chip-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-        }
-
-        .chip {
-            padding: 0.18rem 0.5rem;
-            border: 1px solid var(--line-strong);
-            background: var(--paper-soft);
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            color: var(--text);
-        }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-        }
-
-        .project-card {
-            padding: 1rem 1.15rem;
-            background: var(--paper-soft);
-            border: 1px solid var(--line);
-        }
-
-        .project-card .year {
-            display: block;
-            margin-bottom: 0.2rem;
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-        }
-
-        .project-card strong {
-            display: block;
-            margin-bottom: 0.25rem;
-            font-size: 0.95rem;
-        }
-
-        .project-card p {
-            margin: 0;
+        .where {
             color: var(--muted);
-            font-size: 0.88rem;
+            font-size: 0.9375rem;
         }
 
-        .talk-card {
-            margin-bottom: 1.1rem;
-            padding: 1rem 1.15rem;
-            background: var(--paper-soft);
-            border: 1px solid var(--line);
-        }
+        .what p,
+        .what ul { font-size: 0.9375rem; }
 
-        .talk-card .year {
-            display: block;
-            margin-bottom: 0.2rem;
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-        }
+        .what ul,
+        .what h3 + p:not(.where),
+        .what .where + p { margin-top: 0.4rem; }
 
-        .talk-card--with-video .talk-video-thumb {
-            display: block;
-            max-width: min(22rem, 100%);
-            margin: 0 0 0.75rem;
-            overflow: hidden;
-            border: 1px solid var(--line-strong);
-            line-height: 0;
-        }
-
-        .talk-card--with-video .talk-video-thumb img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .talk-card strong {
-            display: block;
-            margin-bottom: 0.25rem;
-            font-size: 0.95rem;
-        }
-
-        .talk-card p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .pub-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            display: grid;
-            gap: 0.55rem;
-        }
-
-        .pub-list li {
-            padding-left: 0.9rem;
+        .what ul li {
             position: relative;
-            color: var(--muted);
-            font-size: 0.9rem;
+            padding-left: 1rem;
         }
 
-        .pub-list li::before {
-            content: "›";
+        .what ul li + li { margin-top: 0.25rem; }
+
+        .what ul li::before {
+            content: "";
             position: absolute;
             left: 0;
-            color: var(--accent);
-            font-weight: 700;
+            top: 0.75em;
+            width: 0.4rem;
+            border-top: 1px solid var(--muted);
         }
 
-        .pub-list a {
-            border-bottom: 1px solid rgba(66, 103, 172, 0.24);
+        .pub,
+        .line { font-size: 0.9375rem; }
+        .pub .venue { color: var(--muted); }
+        .me { font-weight: 600; }
+
+        @media screen and (max-width: 34rem) {
+            .page { padding: 2.5rem 1.25rem 3.5rem; }
+            h1 { font-size: 1.875rem; }
+            .row { grid-template-columns: 1fr; row-gap: 0.15rem; }
+            .when { font-size: 0.875rem; }
         }
 
-        .tag-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
+        @media (prefers-reduced-motion: reduce) {
+            a { transition: none; }
         }
 
-        .tag {
-            padding: 0.22rem 0.55rem;
-            background: var(--paper-soft);
-            border: 1px solid var(--line);
-            font-family: var(--mono);
-            font-size: 0.76rem;
-            color: var(--muted);
-        }
-
-        @media (max-width: 920px) {
-            .proof-strip,
-            .projects { grid-template-columns: 1fr; }
-            .columns { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 680px) {
-            .shell {
-                width: calc(100% - 0.5rem);
-                margin: 0.5rem auto 1rem;
-            }
-            .hero, .band {
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-        }
-
-        @page { size: A4; margin: 1.1cm; }
+        @page { size: A4; margin: 1.6cm 1.8cm; }
 
         @media print {
-            body { background: white; }
-            .skip-link,
-            .page-nav,
-            .talk-video-thumb { display: none; }
-            .shell { width: 100%; margin: 0; }
-            .resume {
-                background: white;
-                border: none;
-                box-shadow: none;
+            :root {
+                color-scheme: light;
+                --bg: #fff;
+                --text: #000;
+                --muted: #444;
+                --line: #ccc;
+                --accent: #000;
             }
-            .band, .timeline-item, .project-card, .talk-card {
-                break-inside: avoid;
-            }
-            a { color: var(--text); text-decoration: none; }
-            .pub-list a { border-bottom: 0; }
+            html { font-size: 10pt; }
+            .page { max-width: none; padding: 0; }
+            .print { display: none; }
+            a { text-decoration: none; }
+            .contact a[href*="linkedin"]::after { content: ": linkedin.com/in/willi-schimmel-a21267163"; }
+            section { margin-top: 1.6rem; padding-top: 0.8rem; }
+            h2 { margin-bottom: 0.9rem; break-after: avoid; }
+            .rows { gap: 0.9rem; }
+            .rows--tight { gap: 0.45rem; }
+            .row { break-inside: avoid; }
         }
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#experience">Skip to experience</a>
-    <div class="shell">
-        <main class="resume">
+    <main class="page">
 
-            <header class="hero">
-                <nav class="page-nav" aria-label="On this page">
-                    <a href="#experience">Experience</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#publications">Publications</a>
-                    <button type="button" class="pdf-btn" onclick="window.print()">PDF</button>
-                </nav>
+        <header>
+            <div class="top">
                 <h1>Dr. Willi Schimmel</h1>
-                <p class="role">Scientific programmer · atmospheric modelling</p>
-                <p class="hero-summary">
-                    Postdoc at TROPOS. I write numerical solvers and ML models for clouds and chemistry —
-                    Cminor for stiff multiphase systems, VoodooNet in the operational Cloudnet chain.
-                </p>
-                <p class="path-line">Industrial mechanic → applied mathematics → numerical solvers → operational ML</p>
-                <ul class="contact-bar">
-                    <li><span class="label">Email</span> <a href="mailto:willischimmel@gmx.de">willischimmel@gmx.de</a></li>
-                    <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/willi-schimmel-a21267163/" target="_blank" rel="noreferrer">Willi Schimmel</a></li>
-                    <li><span class="label">Code</span> <a href="https://github.com/KarlJohnsonnn" target="_blank" rel="noreferrer">github.com/KarlJohnsonnn</a></li>
-                    <li><span class="label">ORCID</span> <a href="https://orcid.org/0000-0001-8428-6445" target="_blank" rel="noreferrer">0000-0001-8428-6445</a></li>
-                    <li><span class="label">Base</span> <span>Leipzig, Germany</span></li>
-                </ul>
-                <div class="proof-strip" aria-label="Selected profile highlights">
-                    <div class="proof-item">
-                        <span>Operational ML</span>
-                        <strong><a href="https://cloudnet.fmi.fi/search/visualizations?dateFrom=2023-02-02&dateTo=2023-02-02&site=eriswil&experimental=true&product=classification-voodoo,classification&variable=classification-target_classification,classification-voodoo-target_classification" target="_blank" rel="noreferrer">VoodooNet in Cloudnet</a></strong>
+                <button type="button" class="print" onclick="window.print()">Save as PDF</button>
+            </div>
+            <p class="role">Scientific programmer in atmospheric modelling</p>
+            <p class="summary">
+                I am a postdoc at TROPOS in Leipzig, where I write numerical solvers and machine-learning
+                models for clouds and atmospheric chemistry. Two examples are Cminor, a Fortran
+                integrator for stiff multiphase chemistry, and VoodooNet, a cloud-radar classifier that runs
+                in the operational Cloudnet chain. I trained as an industrial mechanic before I studied
+                applied mathematics.
+            </p>
+            <ul class="contact">
+                <li><a href="mailto:willischimmel@gmx.de">willischimmel@gmx.de</a></li>
+                <li><a href="https://github.com/KarlJohnsonnn">github.com/KarlJohnsonnn</a></li>
+                <li><a href="https://www.linkedin.com/in/willi-schimmel-a21267163/">LinkedIn</a></li>
+                <li><a href="https://orcid.org/0000-0001-8428-6445">ORCID 0000-0001-8428-6445</a></li>
+                <li>Leipzig, Germany</li>
+            </ul>
+        </header>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="rows">
+                <article class="row">
+                    <div class="when">2023 – present</div>
+                    <div class="what">
+                        <h3>Postdoctoral researcher</h3>
+                        <p class="where">TROPOS Leipzig, Modeling of Atmospheric Processes</p>
+                        <ul>
+                            <li>Cloud-seeding simulations with COSMO-SPECS at hectometre-scale large-eddy resolution, together with the CLOUDLAB project at ETH Zurich.</li>
+                            <li>3D spectral-bin microphysics, cloud tracking, Lagrangian analysis and radar forward operators, validated in Switzerland and Chile.</li>
+                            <li>Continued work on Cminor and mechanism reduction, published in <a href="https://doi.org/10.5194/gmd-18-9039-2025">GMD 2025</a>.</li>
+                        </ul>
                     </div>
-                    <div class="proof-item">
-                        <span>Numerics</span>
-                        <strong><a href="https://doi.org/10.5194/gmd-18-9039-2025" target="_blank" rel="noreferrer">Cminor v1.0 · GMD 2025</a></strong>
+                </article>
+
+                <article class="row">
+                    <div class="when">2018 – 2022</div>
+                    <div class="what">
+                        <h3>PhD researcher</h3>
+                        <p class="where">Leipzig University, Remote Sensing and Arctic System, with TROPOS</p>
+                        <ul>
+                            <li>Built a PyTorch and CUDA model that classifies hydrometeors in Doppler cloud-radar data.</li>
+                            <li>Developed multi-sensor retrieval methods and data-processing workflows for atmospheric targets.</li>
+                            <li>The code now runs in the operational Cloudnet processing chain, maintained by FMI.</li>
+                        </ul>
                     </div>
-                    <div class="proof-item">
-                        <span>Invited talk</span>
-                        <strong><a href="https://meetingorganizer.copernicus.org/EGU25/EGU25-12739.html" target="_blank" rel="noreferrer">EGU 2025 · AS1.14</a></strong>
+                </article>
+
+                <article class="row">
+                    <div class="when">2014 – 2018</div>
+                    <div class="what">
+                        <h3>Research assistant</h3>
+                        <p class="where">TROPOS Leipzig, Modeling of Atmospheric Processes</p>
+                        <ul>
+                            <li>Wrote a Fortran solver for atmospheric chemistry and combustion kinetics.</li>
+                            <li>Sparse linear algebra and numerical optimisation for stiff ODE systems.</li>
+                            <li>Graph-theoretical methods to reduce complex reaction networks.</li>
+                        </ul>
                     </div>
-                </div>
-            </header>
+                </article>
 
-            <section class="band" id="experience">
-                <div class="band-header">
-                    <span class="band-number">01</span>
-                    <h2>Experience</h2>
-                </div>
-                <div class="columns">
-                    <div class="timeline">
-                        <article class="timeline-item timeline-item--now">
-                            <div class="meta-row">
-                                <h3>Post-Doc Researcher</h3>
-                                <span class="period">2023 – present</span>
-                            </div>
-                            <p class="subline">TROPOS Leipzig · Modeling of Atmospheric Processes</p>
-                            <ul class="bullets">
-                                <li>Cloud-seeding simulations with COSMO-SPECS in hectometer-scale large-eddy mode; ETH Zurich CLOUDLAB collaboration.</li>
-                                <li>3D spectral-bin microphysics, cloud tracking, Lagrangian analysis, and radar forward operators, validated in Switzerland and Chile.</li>
-                                <li>Continue Cminor / mechanism-reduction work published in <a href="https://doi.org/10.5194/gmd-18-9039-2025" target="_blank" rel="noreferrer">GMD 2025</a>.</li>
-                            </ul>
-                        </article>
-
-                        <article class="timeline-item">
-                            <div class="meta-row">
-                                <h3>PhD Researcher</h3>
-                                <span class="period">2018 – 2022</span>
-                            </div>
-                            <p class="subline">Leipzig University · Remote Sensing &amp; Arctic System / TROPOS</p>
-                            <ul class="bullets">
-                                <li>Built a PyTorch + CUDA model for hydrometeor classification in Doppler cloud-radar data.</li>
-                                <li>Multi-sensor retrieval methods and data-processing workflows for atmospheric targets.</li>
-                                <li>Code integrated into the operational Cloudnet processing chain, maintained by FMI.</li>
-                            </ul>
-                        </article>
-
-                        <article class="timeline-item">
-                            <div class="meta-row">
-                                <h3>Research Assistant</h3>
-                                <span class="period">2014 – 2018</span>
-                            </div>
-                            <p class="subline">TROPOS Leipzig · Modeling of Atmospheric Processes</p>
-                            <ul class="bullets">
-                                <li>Fortran solver for atmospheric chemistry and combustion kinetics.</li>
-                                <li>Sparse linear algebra and numerical optimization for stiff ODE systems.</li>
-                                <li>Graph-theoretical methods to reduce complex reaction networks.</li>
-                            </ul>
-                        </article>
-
-                        <article class="timeline-item timeline-item--early">
-                            <div class="meta-row">
-                                <h3>Industrial Mechanic</h3>
-                                <span class="period">2006 – 2010</span>
-                            </div>
-                            <p class="subline">Sitec Industrietechnologie GmbH · Chemnitz</p>
-                            <ul class="bullets">
-                                <li>Customized assembly systems, laser machine tools, and industrial prototypes.</li>
-                            </ul>
-                        </article>
+                <article class="row">
+                    <div class="when">2006 – 2010</div>
+                    <div class="what">
+                        <h3>Industrial mechanic</h3>
+                        <p class="where">Sitec Industrietechnologie GmbH, Chemnitz</p>
+                        <p>Custom assembly systems, laser machine tools and industrial prototypes.</p>
                     </div>
+                </article>
+            </div>
+        </section>
 
-                    <aside class="sidebar">
-                        <div class="sidebar-section">
-                            <h3>Education</h3>
-                            <ul class="edu-list">
-                                <li>
-                                    <strong>2022</strong>
-                                    <span>Dr. rer. nat., Atmospheric Science / Mathematics, Leipzig University
-                                        <span class="edu-note">Thesis: neural-network hydrometeor classification from Doppler cloud radar</span>
-                                    </span>
-                                </li>
-                                <li>
-                                    <strong>2017</strong>
-                                    <span>M.Sc., Applied Mathematics, HTWK Leipzig
-                                        <span class="edu-note">Thesis: numerical simulation of chemical multiphase processes in the troposphere</span>
-                                    </span>
-                                </li>
-                                <li><strong>2015</strong> B.Sc., Applied Mathematics, HTWK Leipzig</li>
-                                <li><strong>2010</strong> Industrial Mechanic Apprenticeship, Sitec Chemnitz</li>
-                            </ul>
-                        </div>
-
-                        <div class="sidebar-section">
-                            <h3>Languages</h3>
-                            <ul class="lang-list">
-                                <li><strong>German</strong> — native</li>
-                                <li><strong>English</strong> — fluent</li>
-                            </ul>
-                        </div>
-
-                        <div class="sidebar-section">
-                            <h3>Toolkit</h3>
-                            <div class="chip-row">
-                                <span class="chip">Python</span>
-                                <span class="chip">Fortran</span>
-                                <span class="chip">CUDA</span>
-                                <span class="chip">PyTorch</span>
-                                <span class="chip">Bash</span>
-                                <span class="chip">R</span>
-                                <span class="chip">MATLAB</span>
-                                <span class="chip">C/C++</span>
-                                <span class="chip">sparse LA</span>
-                                <span class="chip">stiff ODEs</span>
-                                <span class="chip">HPC</span>
-                                <span class="chip">xarray</span>
-                                <span class="chip">numpy</span>
-                                <span class="chip">Linux</span>
-                                <span class="chip">Git</span>
-                                <span class="chip">LaTeX</span>
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
-            <section class="band" id="projects">
-                <div class="band-header">
-                    <span class="band-number">02</span>
-                    <h2>Selected projects</h2>
-                </div>
-                <div class="projects">
-                    <div class="project-card">
-                        <span class="year">since 2014</span>
-                        <strong><a href="https://doi.org/10.5194/gmd-18-9039-2025" target="_blank" rel="noreferrer">Cminor v1.0</a></strong>
-                        <p>Fortran integrator and graph-based reduction for large multiphase mechanisms. Rosenbrock methods, sparse Jacobians, GMD publication.</p>
+        <section id="projects">
+            <h2>Selected projects</h2>
+            <div class="rows">
+                <article class="row">
+                    <div class="when">since 2014</div>
+                    <div class="what">
+                        <h3><a href="https://doi.org/10.5194/gmd-18-9039-2025">Cminor v1.0</a></h3>
+                        <p>Fortran integrator for large multiphase mechanisms, with Rosenbrock methods, sparse Jacobians and graph-based mechanism reduction.</p>
                     </div>
-                    <div class="project-card">
-                        <span class="year">2020 – operational</span>
-                        <strong><a href="https://github.com/actris-cloudnet/voodoonet/tree/v0.1.7" target="_blank" rel="noreferrer">VoodooNet</a></strong>
-                        <p>PyTorch/CUDA cloud-radar classifier now in the <a href="https://github.com/actris-cloudnet/cloudnetpy" target="_blank" rel="noreferrer">CloudnetPy</a> chain maintained by FMI.</p>
+                </article>
+                <article class="row">
+                    <div class="when">since 2020</div>
+                    <div class="what">
+                        <h3><a href="https://github.com/actris-cloudnet/voodoonet/tree/v0.1.7">VoodooNet</a></h3>
+                        <p>Cloud-radar classifier in PyTorch and CUDA. It is part of the <a href="https://github.com/actris-cloudnet/cloudnetpy">CloudnetPy</a> chain maintained by FMI; see an <a href="https://cloudnet.fmi.fi/search/visualizations?dateFrom=2023-02-02&amp;dateTo=2023-02-02&amp;site=eriswil&amp;experimental=true&amp;product=classification-voodoo,classification&amp;variable=classification-target_classification,classification-voodoo-target_classification">example day on the Cloudnet portal</a>.</p>
                     </div>
-                    <div class="project-card">
-                        <span class="year">2023 – present</span>
-                        <strong>COSMO-SPECS cloud seeding</strong>
-                        <p>LES ensembles and radar forward operators compared with CLOUDLAB field data. Manuscript in preparation.</p>
+                </article>
+                <article class="row">
+                    <div class="when">2023 – present</div>
+                    <div class="what">
+                        <h3>COSMO-SPECS cloud seeding</h3>
+                        <p>Large-eddy ensembles and radar forward operators compared with CLOUDLAB field data. Manuscript in preparation.</p>
                     </div>
-                </div>
-            </section>
+                </article>
+            </div>
+        </section>
 
-            <section class="band" id="publications">
-                <div class="band-header">
-                    <span class="band-number">03</span>
-                    <h2>Talks &amp; publications</h2>
-                </div>
-                <div class="talk-card">
-                    <span class="year">EGU General Assembly 2025 · Session AS1.14 · Invited / solicited talk</span>
-                    <strong><a href="https://meetingorganizer.copernicus.org/EGU25/EGU25-12739.html" target="_blank" rel="noreferrer">Combined Remote-Sensing, In-Situ and Modelling of Cloud Microphysical Perturbations in Supercooled Stratus Clouds</a></strong>
-                    <p>CLOUDLAB/PolarCAP results on aerosol–cloud interactions, field data, and COSMO-SPECS ensembles. Abstract <a href="https://doi.org/10.5194/egusphere-egu25-12739" target="_blank" rel="noreferrer">doi:10.5194/egusphere-egu25-12739</a>.</p>
-                </div>
-                <div class="talk-card talk-card--with-video">
-                    <span class="year">3rd Leibniz MMS Days 2018 · Leipzig · Conference talk</span>
-                    <a class="talk-video-thumb" href="https://av.tib.eu/media/35355" target="_blank" rel="noreferrer">
-                        <img src="https://av.tib.eu/thumbnail/35355" alt="Video: Numerical simulation of large atmospheric multiphase mechanisms and detailed combustion kinetics — Leibniz MMS Days 2018, Leipzig" loading="lazy" decoding="async">
-                    </a>
-                    <strong><a href="https://av.tib.eu/media/35355" target="_blank" rel="noreferrer">Numerical simulation of large atmospheric multiphase mechanisms and detailed combustion kinetics</a></strong>
-                    <p>Fortran solver for large kinetic systems: Rosenbrock methods, sparse Jacobians, TROPOS and ChemKin formats. Archived with <a href="https://doi.org/10.5446/35355" target="_blank" rel="noreferrer">doi:10.5446/35355</a>.</p>
-                </div>
-                <ul class="pub-list">
-                    <li>Ohneiser, K., Seifert, P., <strong>Schimmel, W.</strong>, et al. (2026). <a href="https://doi.org/10.5194/acp-26-3223-2026" target="_blank" rel="noreferrer">Ice-nucleating particle depletion in the wintertime boundary layer in the pre-Alpine region during stratus cloud conditions</a>. Atmospheric Chemistry and Physics.</li>
-                    <li>Ohneiser, K., Seifert, P., <strong>Schimmel, W.</strong>, et al. (2025). <a href="https://doi.org/10.5194/acp-25-17363-2025" target="_blank" rel="noreferrer">Impact of seeder-feeder cloud interaction on precipitation formation</a>. Atmospheric Chemistry and Physics.</li>
-                    <li>Rug, L., <strong>Schimmel, W.</strong>, Hoffmann, F., Knoth, O. (2025). <a href="https://doi.org/10.5194/gmd-18-9039-2025" target="_blank" rel="noreferrer"><i>Cminor</i> v1.0 chemical mechanism integrator</a>. Geoscientific Model Development.</li>
-                    <li>Merker, J., <strong>Schimmel, W.</strong> (2023). <a href="https://doi.org/10.1145/3613347.3613358" target="_blank" rel="noreferrer">On Sensitivity of Data Models w.r.t. Training Data</a>. In <em>Proceedings of the 2023 6th International Conference on Mathematics and Statistics</em>, ACM.</li>
-                    <li><strong>Schimmel, W.</strong>, Kalesse-Los, H., Maahn, M., et al. (2022). <a href="https://doi.org/10.5194/amt-15-5343-2022" target="_blank" rel="noreferrer">Identifying cloud droplets beyond lidar attenuation from vertically pointing cloud radar observations using artificial neural networks</a>. Atmospheric Measurement Techniques.</li>
-                    <li>Vogl, T., Maahn, M., Kneifel, S., <strong>Schimmel, W.</strong>, Moisseev, D., Kalesse-Los, H. (2022). <a href="https://doi.org/10.5194/amt-15-365-2022" target="_blank" rel="noreferrer">Using artificial neural networks to predict riming from Doppler cloud radar observations</a>. Atmospheric Measurement Techniques.</li>
-                    <li>Kalesse-Los, H., <strong>Schimmel, W.</strong>, Luke, E., Seifert, P. (2022). <a href="https://doi.org/10.5194/amt-15-279-2022" target="_blank" rel="noreferrer">Evaluating cloud liquid detection against Cloudnet using cloud radar Doppler spectra in a pre-trained artificial neural network</a>. Atmospheric Measurement Techniques.</li>
-                    <li>Hamadneh, T., Merker, J., <strong>Schimmel, W.</strong>, Schuldt, G. (2022). <a href="https://doi.org/10.1145/3545839.3545846" target="_blank" rel="noreferrer">Simplicial Bernstein form and positivity certificates for solutions obtained in a stationary digital twin by Bernstein Bubnov-Galerkin method</a>. In <em>2022 5th International Conference on Mathematics and Statistics</em>, ACM.</li>
-                </ul>
-            </section>
+        <section id="education">
+            <h2>Education</h2>
+            <div class="rows">
+                <article class="row">
+                    <div class="when">2022</div>
+                    <div class="what">
+                        <h3>Dr. rer. nat., Atmospheric Science and Mathematics</h3>
+                        <p class="where">Leipzig University</p>
+                        <p>Thesis: neural-network hydrometeor classification from Doppler cloud radar.</p>
+                    </div>
+                </article>
+                <article class="row">
+                    <div class="when">2017</div>
+                    <div class="what">
+                        <h3>M.Sc., Applied Mathematics</h3>
+                        <p class="where">HTWK Leipzig</p>
+                        <p>Thesis: numerical simulation of chemical multiphase processes in the troposphere.</p>
+                    </div>
+                </article>
+                <article class="row">
+                    <div class="when">2015</div>
+                    <div class="what">
+                        <h3>B.Sc., Applied Mathematics</h3>
+                        <p class="where">HTWK Leipzig</p>
+                    </div>
+                </article>
+                <article class="row">
+                    <div class="when">2010</div>
+                    <div class="what">
+                        <h3>Apprenticeship, industrial mechanic</h3>
+                        <p class="where">Sitec Industrietechnologie GmbH, Chemnitz</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <footer class="band" style="padding-bottom: 1.8rem;">
-                <div class="tag-row">
-                    <span class="tag">Atmospheric modeling</span>
-                    <span class="tag">Numerical methods</span>
-                    <span class="tag">Scientific programming</span>
-                    <span class="tag">Remote sensing</span>
-                    <span class="tag">Machine learning</span>
-                </div>
-            </footer>
+        <section id="talks">
+            <h2>Talks</h2>
+            <div class="rows">
+                <article class="row">
+                    <div class="when">2025</div>
+                    <div class="what">
+                        <h3><a href="https://meetingorganizer.copernicus.org/EGU25/EGU25-12739.html">Combined Remote-Sensing, In-Situ and Modelling of Cloud Microphysical Perturbations in Supercooled Stratus Clouds</a></h3>
+                        <p class="where">EGU General Assembly, session AS1.14, solicited talk</p>
+                        <p>CLOUDLAB and PolarCAP results on aerosol–cloud interactions, from field data and COSMO-SPECS ensembles. Abstract: <a href="https://doi.org/10.5194/egusphere-egu25-12739">doi:10.5194/egusphere-egu25-12739</a>.</p>
+                    </div>
+                </article>
+                <article class="row">
+                    <div class="when">2018</div>
+                    <div class="what">
+                        <h3><a href="https://av.tib.eu/media/35355">Numerical simulation of large atmospheric multiphase mechanisms and detailed combustion kinetics</a></h3>
+                        <p class="where">3rd Leibniz MMS Days, Leipzig</p>
+                        <p>A Fortran solver for large kinetic systems, with Rosenbrock methods and sparse Jacobians, reading TROPOS and ChemKin formats. Video: <a href="https://doi.org/10.5446/35355">doi:10.5446/35355</a>.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-        </main>
-    </div>
+        <section id="publications">
+            <h2>Publications</h2>
+            <div class="rows rows--tight">
+                <div class="row pub">
+                    <div class="when">2026</div>
+                    <p>Ohneiser, K., Seifert, P., <span class="me">Schimmel, W.</span>, et al. <a href="https://doi.org/10.5194/acp-26-3223-2026">Ice-nucleating particle depletion in the wintertime boundary layer in the pre-Alpine region during stratus cloud conditions</a>. <span class="venue">Atmospheric Chemistry and Physics.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2025</div>
+                    <p>Ohneiser, K., Seifert, P., <span class="me">Schimmel, W.</span>, et al. <a href="https://doi.org/10.5194/acp-25-17363-2025">Impact of seeder-feeder cloud interaction on precipitation formation</a>. <span class="venue">Atmospheric Chemistry and Physics.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2025</div>
+                    <p>Rug, L., <span class="me">Schimmel, W.</span>, Hoffmann, F., Knoth, O. <a href="https://doi.org/10.5194/gmd-18-9039-2025">Cminor v1.0 chemical mechanism integrator</a>. <span class="venue">Geoscientific Model Development.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2023</div>
+                    <p>Merker, J., <span class="me">Schimmel, W.</span> <a href="https://doi.org/10.1145/3613347.3613358">On Sensitivity of Data Models w.r.t. Training Data</a>. <span class="venue">Proceedings of the 2023 6th International Conference on Mathematics and Statistics, ACM.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2022</div>
+                    <p><span class="me">Schimmel, W.</span>, Kalesse-Los, H., Maahn, M., et al. <a href="https://doi.org/10.5194/amt-15-5343-2022">Identifying cloud droplets beyond lidar attenuation from vertically pointing cloud radar observations using artificial neural networks</a>. <span class="venue">Atmospheric Measurement Techniques.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2022</div>
+                    <p>Vogl, T., Maahn, M., Kneifel, S., <span class="me">Schimmel, W.</span>, Moisseev, D., Kalesse-Los, H. <a href="https://doi.org/10.5194/amt-15-365-2022">Using artificial neural networks to predict riming from Doppler cloud radar observations</a>. <span class="venue">Atmospheric Measurement Techniques.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2022</div>
+                    <p>Kalesse-Los, H., <span class="me">Schimmel, W.</span>, Luke, E., Seifert, P. <a href="https://doi.org/10.5194/amt-15-279-2022">Evaluating cloud liquid detection against Cloudnet using cloud radar Doppler spectra in a pre-trained artificial neural network</a>. <span class="venue">Atmospheric Measurement Techniques.</span></p>
+                </div>
+                <div class="row pub">
+                    <div class="when">2022</div>
+                    <p>Hamadneh, T., Merker, J., <span class="me">Schimmel, W.</span>, Schuldt, G. <a href="https://doi.org/10.1145/3545839.3545846">Simplicial Bernstein form and positivity certificates for solutions obtained in a stationary digital twin by Bernstein Bubnov-Galerkin method</a>. <span class="venue">2022 5th International Conference on Mathematics and Statistics, ACM.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="rows rows--tight">
+                <div class="row line">
+                    <div class="when">Programming</div>
+                    <p>Python (numpy, xarray, PyTorch), Fortran, CUDA, C/C++, Bash, R, MATLAB</p>
+                </div>
+                <div class="row line">
+                    <div class="when">Numerics</div>
+                    <p>Sparse linear algebra, stiff ODE systems, high-performance computing</p>
+                </div>
+                <div class="row line">
+                    <div class="when">Tools</div>
+                    <p>Linux, Git, LaTeX</p>
+                </div>
+                <div class="row line">
+                    <div class="when">Languages</div>
+                    <p>German (native), English (fluent)</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
 </body>
 </html>
