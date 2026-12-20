@@ -1,6 +1,6 @@
 # Willi Schimmel, CV
 
-My CV as a single web page: https://karljohnsonnn.github.io/jobfair
+My CV as a single web page: https://karljohnsonnn.github.io/cv/
 
 I am a postdoc at TROPOS in Leipzig and write numerical solvers and machine-learning models for clouds and atmospheric chemistry.
 
