@@ -11,7 +11,7 @@ I am a postdoc at TROPOS in Leipzig and write numerical solvers and machine-lear
 
 ## Contact
 
-- willischimmel@gmx.de
+- willi@schimmel.dev
 - [GitHub](https://github.com/KarlJohnsonnn)
 - [LinkedIn](https://www.linkedin.com/in/willi-schimmel-a21267163/)
 - [ORCID](https://orcid.org/0000-0001-8428-6445)
