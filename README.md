@@ -1,13 +1,13 @@
 # Willi Schimmel, CV
 
-My CV as a single web page: https://karljohnsonnn.github.io/cv/
+My CV is now at https://schimmel.dev/cv/. The old address, https://karljohnsonnn.github.io/cv/, forwards there.
 
 I am a postdoc at TROPOS in Leipzig and write numerical solvers and machine-learning models for clouds and atmospheric chemistry.
 
 ## Files
 
-- `index.html` is the page. It has no build step and loads nothing from other servers. "Save as PDF" on the page opens the print dialog; the print layout is A4.
-- `qr_code_sheet.html` prints nine cards with a QR code that points to the page. The QR image comes from api.qrserver.com, so that file needs a network connection.
+- `index.html` forwards visitors to the new address, so printed QR codes keep working.
+- `qr_code_sheet.html` prints nine cards with a QR code that points to the old address. The QR image comes from api.qrserver.com, so that file needs a network connection.
 
 ## Contact
 
